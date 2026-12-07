@@ -1,0 +1,18 @@
+{
+  "name": "Baby Names AI — a mood in, a name that travels",
+  "short_name": "Baby Names AI",
+  "description": "Turn a mood or aesthetic into baby names with meanings and pronunciation that work in English and a second language. On-device by default, with an optional AI curator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e6",
+  "theme_color": "#392a3e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
