@@ -1,0 +1,59 @@
+---
+import { translate } from '../lib/i18n.js';
+import { LANGS, localeOf, localizedHref } from '../lib/locales.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+const current = localeOf(lang);
+---
+
+<header class="topbar">
+  <div class="bar">
+    <button class="brand" id="brandHome" type="button" aria-label={t('brand.home')} data-i18n-attr="aria-label:brand.home">
+      <span class="sigil" aria-hidden="true">名</span>
+      <span class="brandName">Baby Names AI</span>
+    </button>
+    <div class="barRight">
+      <button class="btn primary tiny connectBtn" id="connectBtn" type="button" aria-label={t('header.connect')} title={t('header.connectTitle')} data-i18n-attr="aria-label:header.connect;title:header.connectTitle">
+        <svg class="connectIco" viewBox="5 1 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span class="connectTxt" data-i18n="header.connect">{t('header.connect')}</span><span class="connectShort">AI</span>
+      </button>
+      <button class="statusPill" id="statusPill" type="button" title={t('header.aiSettingsTitle')} data-i18n-attr="title:header.aiSettingsTitle" hidden>
+        <i></i><span id="statusText">—</span>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label={t('header.aiSettings')} title={t('header.aiSettings')} data-i18n-attr="aria-label:header.aiSettings;title:header.aiSettings" hidden>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={t('header.language')} data-i18n-attr="aria-label:header.language">
+          <span class="lang-full">{current.label}</span><span class="lang-code">{current.short}</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          {LANGS.map((l) => (
+            <li
+              role="option"
+              data-value={localizedHref(l.code)}
+              data-lang={l.code}
+              data-full={l.label}
+              data-code={l.short}
+              aria-selected={l.code === lang ? 'true' : 'false'}
+            >{l.label}</li>
+          ))}
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" aria-label={t('header.share')} title={t('header.share')} data-i18n-attr="aria-label:header.share;title:header.share">
+        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        <span class="shareTxt" data-i18n="header.share">{t('header.share')}</span>
+      </button>
+      <button class="iconBtn" id="shortlistBtn" type="button" title={t('header.shortlistTitle')} aria-label={t('header.shortlistAria')} data-i18n-attr="title:header.shortlistTitle;aria-label:header.shortlistAria">
+        <svg viewBox="0 0 24 24"><path d="M12 20.4s-7.3-4.4-7.3-9.6A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.3 2.6c0 5.2-7.3 9.6-7.3 9.6Z"/></svg>
+        <span class="countDot" id="slCount" hidden>0</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label={t('header.theme')} data-i18n-attr="aria-label:header.theme">
+        <svg class="iconSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

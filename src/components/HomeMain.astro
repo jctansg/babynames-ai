@@ -1,0 +1,83 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+
+const SECOND_LANGS = [
+  { id: 'en', key: 'lang.en', short: 'EN' },
+  { id: 'zh', key: 'lang.zh', short: '中文' },
+  { id: 'ms', key: 'lang.ms', short: 'BM' },
+  { id: 'ta', key: 'lang.ta', short: 'தமிழ்' },
+  { id: 'ja', key: 'lang.ja', short: '日本語' },
+  { id: 'ko', key: 'lang.ko', short: '한국어' },
+  { id: 'ar', key: 'lang.ar', short: 'العربية' },
+  { id: 'hi', key: 'lang.hi', short: 'हिन्दी' },
+  { id: 'es', key: 'lang.es', short: 'Español' },
+  { id: 'fr', key: 'lang.fr', short: 'Français' },
+  { id: 'id', key: 'lang.id', short: 'Indonesia' },
+  { id: 'pt', key: 'lang.pt', short: 'Português' },
+  { id: 'ru', key: 'lang.ru', short: 'Русский' },
+  { id: 'vn', key: 'lang.vn', short: 'Tiếng Việt' },
+];
+---
+
+<main id="homeView">
+  <section class="intro">
+    <p class="eyebrow" data-i18n="intro.eyebrow">{t('intro.eyebrow')}</p>
+    <h1 data-i18n-html="intro.h1" set:html={t('intro.h1')}></h1>
+    <p class="lede" data-i18n="intro.lede">{t('intro.lede')}</p>
+  </section>
+
+  <form class="panel entry" id="matchForm">
+    <label class="srOnly" for="entry" data-i18n="entry.label">{t('entry.label')}</label>
+    <textarea id="entry" rows="3" maxlength="400" autocomplete="off" spellcheck="true" placeholder={t('entry.placeholder')} data-i18n-attr="placeholder:entry.placeholder"></textarea>
+    <div class="entryLangs">
+      <span data-i18n="entry.alsoIn">{t('entry.alsoIn')}</span>
+      <div class="langChips" id="langChips" role="group" aria-label={t('entry.secondLanguageAria')} data-i18n-attr="aria-label:entry.secondLanguageAria">
+        {SECOND_LANGS.map((l) => (
+          <button class="langChip" type="button" data-lang={l.id} aria-pressed="false"><span data-i18n={l.key}>{t(l.key)}</span><small>{l.short}</small></button>
+        ))}
+        <button class="langChip" type="button" data-lang="none" aria-pressed="false" data-i18n="lang.none">{t('lang.none')}</button>
+      </div>
+    </div>
+    <div class="entryLangs entryGender">
+      <span data-i18n="entry.gender">{t('entry.gender')}</span>
+      <div class="langChips" id="genderChips" role="group" aria-label={t('entry.genderAria')} data-i18n-attr="aria-label:entry.genderAria">
+        <button class="langChip" type="button" data-gender="u" aria-pressed="true" data-i18n="gender.u">{t('gender.u')}</button>
+        <button class="langChip" type="button" data-gender="f" aria-pressed="false" data-i18n="gender.f">{t('gender.f')}</button>
+        <button class="langChip" type="button" data-gender="m" aria-pressed="false" data-i18n="gender.m">{t('gender.m')}</button>
+      </div>
+    </div>
+    <div class="entryFoot">
+      <span class="fine" id="charCount">0 / 400</span>
+      <div class="entryActions">
+        <button class="linkBtn" id="clearEntry" type="button" data-i18n="common.clear">{t('common.clear')}</button>
+        <button class="btn primary" id="findBtn" type="submit" data-i18n="entry.find">{t('entry.find')}</button>
+      </div>
+    </div>
+  </form>
+  <p class="fine note" id="entryNote" data-i18n="entry.disclaimer">{t('entry.disclaimer')}</p>
+
+  <div id="result" class="result" hidden>
+    <article class="panel names">
+      <div class="panelHead">
+        <div>
+          <span class="eyebrow" data-i18n="results.eyebrow">{t('results.eyebrow')}</span>
+          <p class="matchMeta" id="matchMeta"></p>
+        </div>
+        <div class="headActions">
+          <button class="iconBtn sm" id="notesBtn" type="button" title={t('results.openNotes')} aria-label={t('results.openNotes')} data-i18n-attr="title:results.openNotes;aria-label:results.openNotes">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7z"/><path d="M18.4 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+          </button>
+          <button class="iconBtn sm" id="copyBtn" type="button" title={t('results.copyTitle')} aria-label={t('results.copyAria')} data-i18n-attr="title:results.copyTitle;aria-label:results.copyAria">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H5.6A2.6 2.6 0 0 0 3 5.6V15a2 2 0 0 0 2 2h.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="aiBar" id="aiBar" hidden></div>
+      <div class="nameGrid" id="nameGrid"></div>
+      <p class="fine resultFoot" id="resultFoot"></p>
+    </article>
+  </div>
+</main>

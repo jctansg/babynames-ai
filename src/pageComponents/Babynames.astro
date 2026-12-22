@@ -1,0 +1,31 @@
+---
+import Topbar from '../components/Topbar.astro';
+import HomeMain from '../components/HomeMain.astro';
+import MatchNotesModal from '../components/MatchNotesModal.astro';
+import ShortlistView from '../components/ShortlistView.astro';
+import SettingsModal from '../components/SettingsModal.astro';
+import Footer from '../components/Footer.astro';
+import ContactSheet from '../components/ContactSheet.astro';
+
+const { lang = 'en' } = Astro.props;
+---
+
+<Topbar lang={lang} />
+
+<HomeMain lang={lang} />
+
+<MatchNotesModal lang={lang} />
+
+<ShortlistView lang={lang} />
+
+<SettingsModal lang={lang} />
+
+<Footer lang={lang} />
+
+<ContactSheet lang={lang} />
+
+<div class="toastHost" id="toastHost" aria-live="polite"></div>
+
+<script>
+  import '../scripts/app.js';
+</script>

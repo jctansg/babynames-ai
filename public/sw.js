@@ -3,9 +3,9 @@
  * Same-origin files are network-first with a cache fallback; the two Google
  * Fonts hosts are cache-first. Requests to a user-configured AI endpoint are
  * never intercepted or cached.
- * Cache name: babynames-ai-v1.
+ * Cache name: babynames-ai-v2.
  */
-const CACHE = 'babynames-ai-v1';
+const CACHE = 'babynames-ai-v2';
 
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

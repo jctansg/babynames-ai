@@ -6,18 +6,16 @@
  * for a reading. State is stored under the original 'aikit.babynames' key so
  * existing shortlists survive the move from the single-file version.
  *
- * UI text goes through t() from i18n.js; the embedded bank and its bilingual
- * cautions stay in English because the matcher reads English mood words.
+ * UI text goes through t() from ../lib/i18n.js; the embedded bank and its
+ * bilingual cautions stay in English because the matcher reads English mood
+ * words.
  * ========================================================================== */
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
 'use strict';
 
-/** Two-letter language of this page, from <html lang>. */
-const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-
-/* Translate the static markup before state is restored or views are rendered. */
-applyStaticI18n();
+/** Two-letter language of this page, from <html data-lang>. */
+const PAGE_LANG = (document.documentElement.dataset.lang || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 
 const LS_KEY = 'aikit.babynames'; /* kept from the Name Vibes launch so saved shortlists survive the rebrand */
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -1261,9 +1259,9 @@ function wireChrome() {
   const items = Array.from(menu.querySelectorAll('li'));
   const full = btn.querySelector('.lang-full');
   const code = btn.querySelector('.lang-code');
-  const current = location.pathname.split('/').pop() || 'index.html';
+  const current = document.documentElement.dataset.lang || 'en';
   items.forEach(li => {
-    const on = li.dataset.value === current;
+    const on = li.dataset.lang === current;
     li.setAttribute('aria-selected', String(on));
     if (on) { full.textContent = li.dataset.full; code.textContent = li.dataset.code; }
   });

@@ -1,0 +1,27 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<section class="managePage" id="shortlistView" hidden aria-labelledby="slTitle">
+  <div class="manageTop">
+    <div>
+      <p class="eyebrow" data-i18n="shortlist.eyebrow">{t('shortlist.eyebrow')}</p>
+      <h1 id="slTitle" data-i18n="shortlist.title">{t('shortlist.title')}</h1>
+      <p class="lede" data-i18n="shortlist.lede">{t('shortlist.lede')}</p>
+    </div>
+    <div class="manageActions">
+      <button class="btn ghost tiny" id="shortlistBack" type="button" data-i18n="shortlist.back">{t('shortlist.back')}</button>
+    </div>
+  </div>
+  <div class="manageCard">
+    <div class="kpis" id="slKpis"></div>
+    <div id="slList" class="slList"></div>
+    <div class="beginRow">
+      <button class="btn primary tiny" id="copyShortlist" type="button" data-i18n="shortlist.copy">{t('shortlist.copy')}</button>
+      <button class="miniBtn" id="clearShortlist" type="button" data-i18n="common.clear">{t('common.clear')}</button>
+    </div>
+  </div>
+</section>

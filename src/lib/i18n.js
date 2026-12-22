@@ -1,8 +1,9 @@
 /*
  * i18n.js — UI strings for Baby Names AI.
  *
- * LANG comes from <html lang>, so each of the twelve localized pages loads its
- * own dictionary. t(key, vars) interpolates {name} placeholders.
+ * LANG comes from <html data-lang>, so each of the twelve localized pages
+ * loads its own dictionary. translate(lang, key, vars) renders strings at
+ * build time; t(key, vars) interpolates {name} placeholders at runtime.
  * applyStaticI18n() translates markup carrying data-i18n* attributes.
  *
  * The embedded name bank, its mood keywords and the bilingual cautions stay in
@@ -12,7 +13,13 @@
  * language.
  */
 
-const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+function detectLang() {
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.dataset.lang || (document.documentElement.lang || 'en').slice(0, 2);
+  return String(code).toLowerCase();
+}
+
+const LANG = detectLang();
 
 const STR = {
   en: {
@@ -2837,22 +2844,32 @@ const STR = {
   }
 };
 
-const dict = STR[LANG] || STR.en;
-
 /**
- * Translate a UI string for the current page language. Missing keys fall back
- * to English and then to the key itself, so partial dictionaries stay usable.
+ * Translate a UI string for an explicit language. Missing keys fall back to
+ * English and then to the key itself, so partial dictionaries stay usable.
+ * @param {string} lang - language code (en, zh, hi, es, fr, id, pt, ru, ar, ja, ko, vn)
  * @param {string} key - dictionary key (e.g. 'header.share')
  * @param {object} [vars] - values for {name} placeholders
  * @returns {string} localized string with placeholders substituted
  */
-export function t(key, vars) {
+export function translate(lang, key, vars) {
+  const dict = STR[lang] || STR.en;
   let s = dict[key] !== undefined ? dict[key] : STR.en[key];
   if (s === undefined) s = key;
   if (vars) {
     for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
   }
   return s;
+}
+
+/**
+ * Translate a UI string for the current page language.
+ * @param {string} key - dictionary key (e.g. 'header.share')
+ * @param {object} [vars] - values for {name} placeholders
+ * @returns {string} localized string with placeholders substituted
+ */
+export function t(key, vars) {
+  return translate(LANG, key, vars);
 }
 
 /**

@@ -1,0 +1,27 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<div class="modal" id="notesModal" hidden>
+  <div class="modalBack" data-close="notes"></div>
+  <div class="modalCard readCard" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <div class="modalHead">
+      <span class="eyebrow" id="notesTitle" data-i18n="notes.title">{t('notes.title')}</span>
+      <div class="headActions">
+        <button class="miniBtn" id="aiBtn" type="button" data-i18n="notes.btnWrite">{t('notes.btnWrite')}</button>
+        <button class="miniBtn" id="stopBtn" type="button" data-i18n="notes.stop" hidden>{t('notes.stop')}</button>
+        <button class="iconBtn sm" id="notesCfgBtn" type="button" title={t('header.aiSettings')} aria-label={t('header.aiSettings')} data-i18n-attr="title:header.aiSettings;aria-label:header.aiSettings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+        </button>
+        <button class="iconBtn sm" type="button" data-close="notes" aria-label={t('notes.close')} data-i18n-attr="aria-label:notes.close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="prose" id="notesText"></div>
+    <p class="fine err" id="notesErr" hidden></p>
+  </div>
+</div>
